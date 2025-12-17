@@ -1,0 +1,7 @@
+import React from "react";
+export function IconThermometer(){return(<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 14.76V5a2 2 0 10-4 0v9.76A4 4 0 1014 14.76z" stroke="currentColor" strokeWidth="2"/><path d="M10 17a2 2 0 104 0" stroke="currentColor" strokeWidth="2"/></svg>);}
+export function IconBarcode(){return(<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7v10M7 7v10M10 7v10M14 7v10M17 7v10M20 7v10" stroke="currentColor" strokeWidth="2"/></svg>);}
+export function IconBroom(){return(<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 21l7-7M9 20l-5-5" stroke="currentColor" strokeWidth="2"/><path d="M14 3l7 7-8 8-7-7 8-8z" stroke="currentColor" strokeWidth="2"/></svg>);}
+export function IconBox(){return(<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 8l-9-5-9 5 9 5 9-5z" stroke="currentColor" strokeWidth="2"/><path d="M3 8v8l9 5 9-5V8" stroke="currentColor" strokeWidth="2"/><path d="M12 13v8" stroke="currentColor" strokeWidth="2"/></svg>);}
+export function IconChecklist(){return(<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" strokeWidth="2"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2" stroke="currentColor" strokeWidth="2"/></svg>);}
+export function IconPlateTemp(){return(<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 13h16a6 6 0 01-16 0z" stroke="currentColor" strokeWidth="2"/><path d="M7 4h10M12 4v5" stroke="currentColor" strokeWidth="2"/></svg>);}

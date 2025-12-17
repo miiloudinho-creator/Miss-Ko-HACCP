@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isMember(org) { return isSignedIn() && exists(/databases/$(database)/documents/orgs/$(org)/users/$(request.auth.uid)); }
+    function isAdmin(org) { return isMember(org) && get(/databases/$(database)/documents/orgs/$(org)/users/$(request.auth.uid)).data.role == "admin"; }
+
+    match /orgs/{org} {
+      allow read: if isMember(org);
+      allow write: if isAdmin(org);
+
+      match /users/{uid} {
+        allow read: if isMember(org);
+        allow create, update: if isSignedIn() && request.auth.uid == uid;
+        allow delete: if isAdmin(org);
+      }
+
+      match /{col}/{id} {
+        allow read: if isMember(org);
+        allow create: if isMember(org);
+        allow update, delete: if isAdmin(org);
+      }
+
+      match /equipments/{id} {
+        allow read: if isMember(org);
+        allow write: if isAdmin(org);
+      }
+      match /cleaningTasks/{id} {
+        allow read: if isMember(org);
+        allow write: if isAdmin(org);
+      }
+      match /checklistItems/{id} {
+        allow read: if isMember(org);
+        allow write: if isAdmin(org);
+      }
+    }
+  }
+}
